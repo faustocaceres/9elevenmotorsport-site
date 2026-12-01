@@ -45,6 +45,7 @@
       bookingLead: "Tell us about your car. We confirm every request personally, usually within one business day.",
       fName: "Name", fNamePh: "Your name", fPhone: "Phone / WhatsApp",
       fVehicle: "Vehicle", fVehiclePh: "e.g. 911 Carrera S (997.2) 2010",
+      fVin: "VIN", fVinPh: "17-character VIN (optional)",
       fService: "Service", fDate: "Preferred date", fMessage: "Message",
       fMessagePh: "Symptoms, history, or anything we should know",
       serviceOptions: ["Select a service…", "Diagnostics", "Scheduled maintenance", "Engine & transmission", "Suspension & brakes", "Performance", "Paint shop", "Pre-purchase inspection"],
@@ -61,7 +62,7 @@
       footerTag: "Independent specialists. Factory-level standards.",
       waToast: "Booking details ready — continue in WhatsApp to send your request.",
       waMsgTitle: "New booking request — 9Eleven",
-      waLabels: { name: "Name", phone: "Phone", vehicle: "Vehicle", service: "Service", date: "Preferred date", message: "Message" }
+      waLabels: { name: "Name", phone: "Phone", vehicle: "Vehicle", vin: "VIN", service: "Service", date: "Preferred date", message: "Message" }
     },
     es: {
       navSub: "Especialista Porsche",
@@ -104,6 +105,7 @@
       bookingLead: "Cuéntanos de tu auto. Confirmamos cada solicitud personalmente, normalmente en un día laborable.",
       fName: "Nombre", fNamePh: "Tu nombre", fPhone: "Teléfono / WhatsApp",
       fVehicle: "Vehículo", fVehiclePh: "ej. 911 Carrera S (997.2) 2010",
+      fVin: "VIN", fVinPh: "VIN de 17 caracteres (opcional)",
       fService: "Servicio", fDate: "Fecha preferida", fMessage: "Mensaje",
       fMessagePh: "Síntomas, historial, o lo que debamos saber",
       serviceOptions: ["Selecciona un servicio…", "Diagnóstico", "Mantenimiento programado", "Motor y transmisión", "Suspensión y frenos", "Performance", "Taller de pintura", "Inspección pre-compra"],
@@ -120,7 +122,7 @@
       footerTag: "Especialistas independientes. Estándares de fábrica.",
       waToast: "Detalles listos — continúa en WhatsApp para enviar tu solicitud.",
       waMsgTitle: "Nueva solicitud de cita — 9Eleven",
-      waLabels: { name: "Nombre", phone: "Teléfono", vehicle: "Vehículo", service: "Servicio", date: "Fecha preferida", message: "Mensaje" }
+      waLabels: { name: "Nombre", phone: "Teléfono", vehicle: "Vehículo", vin: "VIN", service: "Servicio", date: "Fecha preferida", message: "Mensaje" }
     }
   };
 
@@ -340,6 +342,7 @@
       name: $("#f-name").value.trim(),
       phone: $("#f-phone").value.trim(),
       vehicle: $("#f-vehicle").value.trim(),
+      vin: $("#f-vin").value.trim(),
       service: $("#f-service").value,
       date: $("#f-date").value,
       message: $("#f-message").value.trim()
@@ -374,9 +377,10 @@
       t.waMsgTitle,
       `${L.name}: ${data.name}`,
       `${L.phone}: ${data.phone}`,
-      `${L.vehicle}: ${data.vehicle}`,
-      `${L.service}: ${data.service}`
+      `${L.vehicle}: ${data.vehicle}`
     ];
+    if (data.vin) lines.push(`${L.vin}: ${data.vin}`);
+    lines.push(`${L.service}: ${data.service}`);
     if (data.date) lines.push(`${L.date}: ${data.date}`);
     if (data.message) lines.push(`${L.message}: ${data.message}`);
     const waText = encodeURIComponent(lines.join("\n"));

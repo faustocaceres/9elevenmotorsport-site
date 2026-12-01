@@ -154,9 +154,15 @@
               <span class="field-error" data-t="errRequired">Required</span>
             </div>
           </div>
-          <div class="field">
-            <label for="f-date" data-t="fDate">Preferred date</label>
-            <input class="ds-input" id="f-date" name="date" type="date">
+          <div class="form-row">
+            <div class="field">
+              <label for="f-vin" data-t="fVin">VIN</label>
+              <input class="ds-input" id="f-vin" name="vin" type="text" maxlength="17" autocapitalize="characters" spellcheck="false" data-t-placeholder="fVinPh" placeholder="17-character VIN (optional)">
+            </div>
+            <div class="field">
+              <label for="f-date" data-t="fDate">Preferred date</label>
+              <input class="ds-input" id="f-date" name="date" type="date">
+            </div>
           </div>
           <div class="field">
             <label for="f-message" data-t="fMessage">Message</label>
@@ -211,6 +217,6 @@
 
 <div class="wa-toast" id="waToast"></div>
 
-<script src="script.js?v=12"></script>
+<script src="script.js?v=13"></script>
 </body>
 </html>
